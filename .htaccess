@@ -1,0 +1,46 @@
+# Apache settings for the burger website. Most shared hosts use Apache and read this file.
+
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS: remove the # from the next two lines once SSL works on your domain.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Never serve the program code, the database or the config file.
+  RewriteRule ^(app|data)(/|$) - [F,L]
+  # Block hidden files (.git, .env …) but allow .well-known for SSL certificates.
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# Extra protection for sensitive file types, even if mod_rewrite is missing.
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|db|log|sql|bak|md|tmp|ini)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  <FilesMatch "\.(css|js|woff2|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_php.c>
+  php_flag display_errors Off
+  php_flag expose_php Off
+  php_value upload_max_filesize 8M
+  php_value post_max_size 10M
+</IfModule>
+
+ErrorDocument 403 "Forbidden"

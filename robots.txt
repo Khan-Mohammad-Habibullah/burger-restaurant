@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout.php
+Disallow: /track.php
+Disallow: /install.php

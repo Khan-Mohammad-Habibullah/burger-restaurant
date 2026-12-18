@@ -1,0 +1,9 @@
+# Created on your server by install.php. Never commit these.
+data/config.php
+data/*.sqlite
+data/*.sqlite-*
+data/*.tmp
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+.DS_Store
